@@ -1,104 +1,159 @@
 # DocuMind AI — Smart PDF Document Assistant
 
-A Streamlit application for uploading PDF documents, extracting text, asking questions, summarizing content, extracting key details, comparing documents, and saving chat history.
+**Understand documents. Find answers. Save time.**
 
-## Features
+DocuMind AI is a Python and Streamlit-based document assistant that helps users explore, search, summarize, and compare PDF documents through an intuitive web interface.
 
-- Multiple PDF uploads with page and text statistics
-- Page-aware text extraction using PyPDF
-- Document Q&A with source-page context
-- Brief, standard, and detailed summaries
-- Key information extraction
-- Two-document comparison
-- SQLite-backed document metadata and conversation history
-- PDF export for summaries and extracted information
-- Local fallback mode when Gemini credentials are not configured
+## 🚀 Live Demo
 
-## Requirements
+**Try DocuMind AI:**  
+https://documind-ai-tyagirishit2006.streamlit.app/
 
-- Windows 10/11, macOS, or Linux
-- Python 3.10 or newer (Python 3.12 recommended)
-- Internet connection for installing packages and using Gemini
+**GitHub Repository:**  
+https://github.com/tyagirishit2006/documind-ai
 
-## Installation (Windows PowerShell)
+## ✨ Features
 
-1. Extract the ZIP file.
-2. Open PowerShell in the project folder.
-3. Create and activate a virtual environment:
+- **PDF Upload & Extraction:** Upload PDF documents and extract their text page by page.
+- **Ask Your PDF:** Ask questions and retrieve relevant information from your documents.
+- **Advanced PDF Search:** Search for keywords, view matching pages, and see highlighted matches in relevant text excerpts.
+- **Document Summarization:** Generate brief, standard, and detailed summaries.
+- **PDF Comparison:** Compare two PDF documents to examine their differences.
+- **Key Information Extraction:** Identify important information from document content.
+- **Chat History:** Access previous document conversations.
+- **PDF Export:** Download generated summaries and supported outputs as PDF files.
+- **Interactive Interface:** Navigate features through a clean Streamlit dashboard.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+## 🛠️ Technology Stack
 
-4. Install dependencies:
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application and user interface |
+| PyPDF | PDF text extraction |
+| SQLite | Local database and history management |
+| HTML / CSS | Interface styling |
+| Git & GitHub | Version control and source code hosting |
+| Streamlit Community Cloud | Application deployment |
 
-```powershell
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-5. Optional Gemini setup:
-   - Copy `.env.example` to `.env`.
-   - Add your Gemini API key to `GEMINI_API_KEY`.
-   - Keep `.env` private; never upload it to GitHub or share it.
-
-6. Start the application:
-
-```powershell
-python -m streamlit run app.py
-```
-
-Streamlit will print a local URL, usually `http://localhost:8501`.
-
-## Without a Gemini API key
-
-The application can still extract PDF text, provide keyword-based passage retrieval, basic extractive summaries, heuristic key-detail extraction, and a vocabulary-based comparison. These fallback functions are deliberately labelled as local/basic results; they are not equivalent to generative AI.
-
-## Important limitations
-
-- Scanned/image-only PDFs may not contain selectable text. OCR is not built into this version; convert them to searchable PDFs before uploading.
-- The local Q&A fallback retrieves relevant passages but does not generate a natural-language answer.
-- The local comparison fallback compares recurring vocabulary, not meaning.
-- Very large documents are clipped to a configurable context limit for Gemini requests.
-- The app is designed as an internship demonstration, not as a secure multi-user production service. Do not upload confidential documents unless you have permission and have reviewed the data-handling requirements of your AI provider.
-
-## Project structure
+## 📂 Project Structure
 
 ```text
 Smart-PDF-Document-Assistant/
+│
 ├── app.py
 ├── config.py
 ├── requirements.txt
 ├── README.md
 ├── .env.example
 ├── .gitignore
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── assets/
+│   └── styles.css
+│
+├── database/
+│   └── .gitkeep
+│
 ├── modules/
 │   ├── __init__.py
-│   ├── pdf_processor.py
 │   ├── ai_engine.py
-│   ├── document_comparison.py
 │   ├── database.py
-│   └── export_manager.py
-├── assets/
-├── database/
-├── sample_documents/
-└── outputs/
+│   ├── document_comparison.py
+│   ├── export_manager.py
+│   └── pdf_processor.py
+│
+├── outputs/
+│   └── .gitkeep
+│
+└── sample_documents/
+    └── README.txt
 ```
 
-## Testing checklist
+## 💻 Installation and Setup
 
-- [ ] Start the Streamlit app
-- [ ] Upload a text-based PDF
-- [ ] Confirm page count and extracted character count
-- [ ] Generate a summary
-- [ ] Ask a question answered in the PDF and inspect cited page context
-- [ ] Upload a second PDF and compare
-- [ ] Extract key information
-- [ ] Download an exported PDF
-- [ ] Confirm chat history is saved after a Q&A
-- [ ] Test an image-only/scanned PDF and confirm the limitation message
+### 1. Clone the repository
 
-## Author / submission details
+```bash
+git clone https://github.com/tyagirishit2006/documind-ai.git
+```
 
-Replace this section with the student's verified name, institute, department, internship company, mentor, and submission date. Do not claim tests or approvals that have not actually occurred.
+### 2. Open the project directory
+
+```bash
+cd documind-ai
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the environment
+
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local application at:
+
+```text
+http://localhost:8501
+```
+
+## ⚙️ How It Works
+
+1. Upload one or more PDF documents.
+2. Select a document from the sidebar.
+3. Choose a feature such as Ask your PDF, Summarize, Compare PDFs, or Key Information.
+4. Search for keywords or retrieve relevant document information.
+5. Review the results and download supported PDF outputs.
+
+## 📌 Important Notes
+
+- The question-answering functionality uses local document retrieval rather than a paid external generative AI API.
+- Search results depend on the quality and availability of extracted PDF text.
+- Scanned image-only PDFs may require OCR before their text can be searched.
+- Avoid uploading confidential or sensitive documents to a publicly hosted application.
+- The deployed application's local database and temporary files should not be treated as permanent storage.
+
+## 🔮 Future Enhancements
+
+- OCR support for scanned PDF documents.
+- More advanced semantic search.
+- Improved document navigation and page previews.
+- Additional export formats.
+- Enhanced document analysis and retrieval capabilities.
+
+## 👨‍💻 Developer
+
+**Rishit Tyagi**
+
+B.Tech — Computer Science and Engineering (Artificial Intelligence and Machine Learning)
+
+GitHub: https://github.com/tyagirishit2006
+
+## 📄 License
+
+This project is available for educational and portfolio purposes. A formal open-source license can be added separately if desired.
+
+---
+
+**DocuMind AI — Making document understanding simpler.**
